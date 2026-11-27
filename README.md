@@ -7,7 +7,8 @@ Portail bilingue français/arabe (RTL) construit avec Next.js et Supabase, prêt
 - Landing page responsive en français et arabe.
 - Recherche texte, filtres ville/catégorie/type de contrat.
 - Cartes d'offres avec lien de candidature vers la source.
-- API publique de lecture des offres publiées.
+- API publique `GET /api/jobs` pour lire les offres publiées.
+- API privée `POST /api/import` pour importer des annonces autorisées.
 - API privée d'importation en lot, protégée par `LOCJOB_IMPORT_TOKEN`.
 - Schéma Supabase avec clé anti-doublon et fonction d'expiration.
 - Offres de démonstration clairement signalées tant que la base n'est pas connectée.
@@ -63,7 +64,7 @@ curl -X POST http://localhost:3000/api/import \
   }'
 ```
 
-La clé anti-doublon est basée sur l'URL de candidature normalisée. Pour une intégration à grande échelle, privilégier un identifiant unique fourni par chaque source et vérifier les URL canoniques.
+La clé anti-doublon est un SHA-256 de l'URL de candidature normalisée. Pour une intégration à grande échelle, privilégier un identifiant unique fourni par chaque source et vérifier les URL canoniques.
 
 ## 5. Déploiement Netlify
 
